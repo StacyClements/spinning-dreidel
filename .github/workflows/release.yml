@@ -5,6 +5,11 @@ on:
     tags:
       - '[0-9]+.[0-9]+'
       - '[0-9]+.[0-9]+.[0-9]+'
+  release:
+    types: [published]
+
+concurrency:
+  group: release-${{ github.ref_name }}
 
 permissions:
   contents: write
@@ -27,7 +32,7 @@ jobs:
           fi
 
       - name: Build zip
-        run: git archive --format=zip --prefix=spinning-dreidel/ -o "spinning-dreidel-${GITHUB_REF_NAME}.zip" "${GITHUB_REF_NAME}"
+        run: git archive --format=zip --prefix=spinning-dreidel/ -o "spinning-dreidel-${GITHUB_REF_NAME}.zip" HEAD
 
       - name: Attach zip to the release
         env:
