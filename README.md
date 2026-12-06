@@ -17,7 +17,7 @@ This is a WordPress plugin. Full details for site owners are in [readme.txt](rea
 
 ## Author
 
-Stacy M. Clements, Milepost 42.
+[Stacy M. Clements, Milepost 42](https://milepost42.com).
 
 Built with Claude, an AI assistant from Anthropic.
 
