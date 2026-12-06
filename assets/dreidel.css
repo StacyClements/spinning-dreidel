@@ -1,0 +1,51 @@
+/* Spinning Dreidel: pure CSS 3D. Everything is scoped under .spdr. */
+.spdr{--s:56px;--a:#1e5bb8;--b:#0f3a7d;--ink:#fff;--hl:#ffd54a;--w:calc(var(--s)*1.6);position:relative;display:inline-block;width:var(--w);height:calc(var(--s)*2.4);line-height:1;vertical-align:middle;font-family:"Arial Hebrew","Noto Sans Hebrew","David",Arial,sans-serif}
+.spdr--small{--s:40px}.spdr--large{--s:72px}
+.spdr--gold{--a:#e0b33a;--b:#9c7310;--ink:#4a2f00;--hl:#fff3c4}
+.spdr--silver{--a:#c9d0d8;--b:#7d8794;--ink:#173a8a;--hl:#fff}
+.spdr--circle{--w:calc(var(--s)*2.4)}
+.spdr--circle::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,255,255,.9) 58%,rgba(255,255,255,0) 71%);box-shadow:0 2px 14px rgba(0,0,0,.12);pointer-events:none}
+.spdr--circle .spdr__close{top:6%!important;right:6%!important}
+.spdr--float{position:fixed;z-index:9999;margin:16px;pointer-events:none}
+.spdr--top-right{top:0;right:0}.spdr--top-left{top:0;left:0}
+.spdr--bottom-right{bottom:0;right:0}.spdr--bottom-left{bottom:0;left:0}
+.admin-bar .spdr--top-right,.admin-bar .spdr--top-left{top:32px}
+.spdr.is-hidden{display:none}
+/* Reset theme button styles (themes often give every button a colored background, border, shadow or hover effect). */
+.spdr button.spdr__btn,.spdr button.spdr__close{all:unset;box-sizing:border-box;pointer-events:auto;cursor:pointer}
+.spdr button.spdr__btn,.spdr button.spdr__btn:hover,.spdr button.spdr__btn:focus,.spdr button.spdr__btn:active{position:absolute;inset:0;display:block;width:auto;height:auto;min-width:0;min-height:0;padding:0!important;margin:0!important;border:0!important;border-radius:12px;background:transparent!important;box-shadow:none!important;text-shadow:none!important;transform:none!important;opacity:1!important;filter:none!important}
+.spdr__scene{position:absolute;inset:0;display:block;perspective:calc(var(--s)*10)}
+.spdr__tilt,.spdr__spin,.spdr__spin>span{position:absolute;display:block;transform-style:preserve-3d}
+.spdr__tilt{left:calc((var(--w) - var(--s))/2);top:calc(var(--s)*.55);width:var(--s);height:var(--s);transform:rotateX(-14deg);animation:spdr-wobble 2.4s ease-in-out infinite}
+.spdr__spin{inset:0;animation:spdr-spin 1.6s linear infinite}
+.spdr__face,.spdr__top{left:0;top:0;width:var(--s);height:var(--s);box-sizing:border-box;backface-visibility:hidden}
+.spdr__face{display:flex!important;align-items:center;justify-content:center;font-size:calc(var(--s)*.62);font-weight:700;color:var(--ink);background:linear-gradient(135deg,var(--hl) -60%,var(--a) 45%,var(--b) 130%);border:calc(var(--s)*.04) solid var(--b);border-radius:calc(var(--s)*.08)}
+.spdr__face--0{transform:translateZ(calc(var(--s)/2))}
+.spdr__face--1{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.spdr__face--2{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.spdr__face--3{transform:rotateY(270deg) translateZ(calc(var(--s)/2))}
+.spdr__top{background:var(--a);border:calc(var(--s)*.04) solid var(--b);transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.spdr__handle{left:calc(var(--s)*.42);top:calc(var(--s)*-.46);width:calc(var(--s)*.16);height:calc(var(--s)*.48);border-radius:calc(var(--s)*.08) calc(var(--s)*.08) 0 0;background:linear-gradient(90deg,var(--b),var(--hl) 45%,var(--a))}
+.spdr__handle--x{transform:rotateY(90deg)}
+.spdr__tip{left:0;top:var(--s);width:var(--s);height:calc(var(--s)*.78);transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,var(--a),var(--b))}
+.spdr__tip--0{transform:translateZ(calc(var(--s)/2)) rotateX(-40deg)}
+.spdr__tip--1{transform:rotateY(90deg) translateZ(calc(var(--s)/2)) rotateX(-40deg)}
+.spdr__tip--2{transform:rotateY(180deg) translateZ(calc(var(--s)/2)) rotateX(-40deg)}
+.spdr__tip--3{transform:rotateY(270deg) translateZ(calc(var(--s)/2)) rotateX(-40deg)}
+.spdr__shadow{position:absolute;display:block;left:calc((var(--w) - var(--s)*.7)/2);bottom:calc(var(--s)*.12);width:calc(var(--s)*.7);height:calc(var(--s)*.14);border-radius:50%;background:radial-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 70%);animation:spdr-shadow 2.4s ease-in-out infinite}
+.spdr button.spdr__close,.spdr button.spdr__close:hover,.spdr button.spdr__close:focus,.spdr button.spdr__close:active{position:absolute;top:0;right:0;width:22px;height:22px;min-width:0;min-height:0;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;background:rgba(0,0,0,.55)!important;box-shadow:none!important;color:#fff!important;font:16px/22px system-ui,sans-serif!important;text-align:center;text-shadow:none!important;transform:none!important;opacity:.6}
+.spdr button.spdr__close:hover,.spdr button.spdr__close:focus-visible{opacity:1}
+.spdr button.spdr__btn:focus-visible,.spdr button.spdr__close:focus-visible{outline:2px solid #1e5bb8;outline-offset:2px}
+.spdr__result{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.75);color:#fff;font:600 13px/1.3 system-ui,sans-serif;pointer-events:none}
+.spdr__result:empty{display:none}
+.spdr--bottom-right .spdr__result,.spdr--bottom-left .spdr__result{top:auto;bottom:100%}
+.spdr--top-right .spdr__result,.spdr--bottom-right .spdr__result{left:auto;right:0;transform:none}
+.spdr--top-left .spdr__result,.spdr--bottom-left .spdr__result{left:0;transform:none}
+.spdr.is-fast .spdr__spin{animation-duration:.22s}
+.spdr.is-landed .spdr__spin{animation:none;transform:rotateY(var(--land,0deg));transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.spdr.is-landed .spdr__tilt,.spdr.is-landed .spdr__shadow{animation:none}
+@keyframes spdr-spin{to{transform:rotateY(-360deg)}}
+@keyframes spdr-wobble{0%,100%{transform:rotateX(-14deg) rotateZ(-6deg)}50%{transform:rotateX(-14deg) rotateZ(6deg)}}
+@keyframes spdr-shadow{0%,100%{transform:translateX(-8%) scaleX(.9)}50%{transform:translateX(8%) scaleX(1)}}
+@media (max-width:600px){.spdr--hide-mobile{display:none}}
+@media (prefers-reduced-motion:reduce){.spdr__spin,.spdr__tilt,.spdr__shadow{animation:none!important}.spdr__spin{transform:rotateY(-28deg)}.spdr.is-landed .spdr__spin{transform:rotateY(var(--land,0deg));transition:none}}
