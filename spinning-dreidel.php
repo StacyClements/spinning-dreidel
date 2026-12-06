@@ -5,10 +5,18 @@
  * Version:           1.1
  * Requires at least: 6.3
  * Requires PHP:      7.4
- * Author:            Holiday Plugins
+ * Author:            Stacy M. Clements, Milepost 42
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       spinning-dreidel
+ *
+ * Copyright (C) 2026 Stacy M. Clements / Milepost 42
+ *
+ * This program is free software; you can redistribute it and/or modify it
+ * under the terms of the GNU General Public License as published by the Free
+ * Software Foundation; either version 2 of the License, or (at your option)
+ * any later version. It is distributed WITHOUT ANY WARRANTY; see the LICENSE
+ * file or https://www.gnu.org/licenses/gpl-2.0.html for details.
  *
  * @package SpinningDreidel
  */

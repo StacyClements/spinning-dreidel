@@ -30,25 +30,11 @@ Adds an animated, spinning dreidel to the corner of your site, in the spirit of 
 * Assets load only on pages that show the dreidel. The script (1.6 KB) loads with defer, and only if click-to-spin or the × button is on.
 * The animation uses only CSS transforms, which the browser runs on the GPU.
 
+== Credits ==
+
+By Stacy M. Clements, Milepost 42. Built with Claude, an AI assistant from Anthropic.
+
 == Changelog ==
 
 = 1.1 =
-* First release from GitHub. Same features as 1.0.5; release zips are now built automatically.
-
-= 1.0.5 =
-* New "Only the pages I pick" option under Where, with a checklist of your pages (and the home page).
-
-= 1.0.4 =
-* New Background setting: Transparent (default) or Soft circle.
-
-= 1.0.3 =
-* Fix: themes that color every button no longer put a colored box behind the dreidel.
-
-= 1.0.2 =
-* Hardening: script translations are encoded with JSON_HEX_TAG and JSON_HEX_AMP.
-
-= 1.0.1 =
-* Default corner is now bottom right.
-
-= 1.0.0 =
-* First release.
+* First public release.
